@@ -1,0 +1,126 @@
+# ============================================================================
+# Target companies for the second workflow (.github/workflows/scrape_target_companies.yml).
+#
+# Covers the missing companies and missing main boards (eBay, Humana, Deloitte US)
+# from the user's target list that are NOT actively scraped by notify_jobs.py.
+#
+# All enabled entries below were verified live on 2026-12-30.
+# ============================================================================
+
+workday:
+  - name: Cisco
+    url: https://cisco.wd5.myworkdayjobs.com/Cisco_Careers
+
+  - name: PayPal
+    url: https://paypal.wd1.myworkdayjobs.com/jobs
+
+  - name: Micron Technologies
+    url: https://micron.wd1.myworkdayjobs.com/External
+
+  - name: Red Hat
+    url: https://redhat.wd5.myworkdayjobs.com/jobs
+
+  # Main eBay board (existing workflow only has tcgplayer_external_career)
+  - name: eBay
+    url: https://ebay.wd5.myworkdayjobs.com/apply
+
+  # Main Humana board (existing workflow only has CenterWell_External_Career_Site)
+  - name: Humana
+    url: https://humana.wd5.myworkdayjobs.com/Humana_External_Career_Site
+
+oracle_cloud:
+  - name: JP Morgan
+    host: jpmc.fa.oraclecloud.com
+    site_number: CX_1001
+
+  - name: Oracle
+    host: eeho.fa.us2.oraclecloud.com
+    site_number: CX_45001
+
+  - name: Ford Motors
+    host: efds.fa.em5.oraclecloud.com
+    site_number: CX_1
+
+  - name: Navy Federal
+    host: fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com
+    site_number: CX_1
+
+  - name: Pearson
+    host: hccz.fa.em3.oraclecloud.com
+    site_number: CX_2
+
+  - name: BDO USA
+    host: ebqb.fa.us2.oraclecloud.com
+    site_number: BDOExperiencedCareers
+
+  - name: BDO USA
+    host: ebqb.fa.us2.oraclecloud.com
+    site_number: BDOEntryLevelCareers
+
+eightfold:
+  - name: Microsoft
+    base_url: https://apply.careers.microsoft.com
+    domain: microsoft.com
+
+  - name: Qualcomm
+    base_url: https://qualcomm.eightfold.ai
+    domain: qualcomm.com
+
+  - name: Lam Research
+    base_url: https://lamresearch.eightfold.ai
+    domain: lamresearch.com
+
+  - name: New York Life
+    base_url: https://newyorklife.eightfold.ai
+    domain: newyorklife.com
+
+apple:
+  enabled: true
+  max_pages: 5
+
+avature:
+  # Main Deloitte US board (existing workflow only has regional SmartRecruiters boards)
+  - name: Deloitte US
+    search_url: https://apply.deloitte.com/en_US/careers/SearchJobs/?listFilterMode=1&jobRecordsPerPage=25
+    max_pages: 3
+
+  - name: Kyndryl
+    search_url: https://kyndryl.avature.net/en_US/careersmarketplace/SearchJobs?listFilterMode=1&jobRecordsPerPage=25
+    max_pages: 3
+
+  - name: Slalom
+    search_url: https://jobs.slalom.com/en_US/careersmarketplace/SearchJobs?listFilterMode=1&jobRecordsPerPage=25
+    max_pages: 3
+
+successfactors:
+  - name: EY
+    search_url: https://careers.ey.com/ey/search/?createNewAlert=false&q=&sortColumn=referencedate&sortDirection=desc
+    max_pages: 4
+
+jobvite:
+  - name: Nutanix
+    jobs_url: https://jobs.jobvite.com/nutanix/jobs
+
+talentbrew:
+  - name: Arm
+    search_url: https://careers.arm.com/search-jobs?k=software&p={page}
+    base_url: https://careers.arm.com
+    max_pages: 3
+
+  - name: Optum
+    search_url: https://careers.unitedhealthgroup.com/job-search-results/?keyword=software&pg={page}
+    base_url: https://careers.unitedhealthgroup.com
+    max_pages: 3
+
+# ----------------------------------------------------------------------------
+# Not enabled (blocked, defunct, or ambiguous as of 2026-12-30):
+#   - AMD: careers.amd.com timed out (iCIMS Jibe) during live probe.
+#   - American Airlines: jobs.aa.com returned HTTP 403 WAF block.
+#   - CBRE: careers.cbre.com returned HTTP 202 WAF challenge.
+#   - IBM: www-api.ibm.com/search/api/v2 returned 0 hits for careers2;
+#          legacy Workday tenant is defunct.
+#   - Rivian: careers.rivian.com returned HTTP 403 DataDome CAPTCHA
+#             (geo.captcha-delivery.com); not bypassed.
+#   - RVT: ambiguous company name (possibly typo for RTX, RVT.com / Trader
+#          Interactive, or RVT Group UK).
+# ----------------------------------------------------------------------------
